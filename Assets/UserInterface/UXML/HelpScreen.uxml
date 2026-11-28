@@ -1,6 +1,105 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UserInterface/CSS/style.uss?fileID=7433441132597879392&amp;guid=7f29b78d9de3572409fe914fc6b8af43&amp;type=3#style"/>
-    <ui:VisualElement name="Canvas" style="flex-grow: 1;">
-        <ui:Label text="This is just a placeholder screen for now. A summary of each category will be added with each category." class="wrap" style="white-space: normal;"/>
+    <ui:VisualElement name="" style="flex-grow: 1;">
+        <ui:Label text="Select a category from the dropdown menu to filter the category."/>
+        <ui:DropdownField label="Category" choices="None,Sales,Services,Inventory,Advertising,Commissions/Fees,Contract Labor,Employee Benefits,Health Insurance,Other Insurance,Mortgage Interest,Other Interest,Legal &amp; Professional Fees,Office Expenses,Pension &amp; Profit Sharing,Rent of Machinery,Other Rent,Repairs &amp; Maintenance,Supplies,Taxes/Licenses,Travel,Meals,Utilities,Wages Less Employee Credit,Other" name="HelpDropdown" index="0" class="InputField"/>
+        <ui:ScrollView>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Sales" class="LargeText"/>
+                <ui:Label text="Used to record revenue that has to do with selling a product.&#10;&#10;Use this category when you sell a material object.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Services" class="LargeText"/>
+                <ui:Label text="Used to record revenue that has to do with selling services.&#10;&#10;Use this category when you perform a task for your customer.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Inventory" class="LargeText"/>
+                <ui:Label text="Used when you purchase items meant to be sold for resale.&#10;&#10;Inventory is the counterpart to Sales. If you sell products and use the sales category, this is the category you use to record the expense of the products you sold.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Advertising" class="LargeText"/>
+                <ui:Label text="Used when you pay for something that is meant to increase future sales or promote your business.&#10;&#10;Some examples include newspaper, television, ad signs, and business cards. Decorations for your storefront that contribute to putting your name out, such as a sign outside of your store that displays your store name, also count as advertising expense.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Commissions/Fees" class="LargeText"/>
+                <ui:Label text="Used to record expenes to third parties that provide specialized services.&#10;&#10;This is a relatively generic category that includes expenses for third party sellers like Ebay, bank fees, and payment processors. If you are not sure if an expense should be considered a commisison or fee, look at some other categories first to see if they would fit better.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Contract Labor" class="LargeText"/>
+                <ui:Label text="Used to record the payment to individuals or business for performing labor.&#10;&#10;This category is similar to employees, but are not employed directly by your business. Some examples include freelancers and subcontractors.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Employee Benefits" class="LargeText"/>
+                <ui:Label text="Used to record expenses for benefits to your employees only.&#10;&#10;Examples include medical plans, worker&apos;s compensation payments, and insurance for your employees. It is important to note that only expenses that contribute directly to employees are included in this category. Put paid vacation into the wages category instead. Put pension and retirement payments into the Pention and Profit Sharing category instead.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Health Insurance" class="LargeText"/>
+                <ui:Label text="Used to record payment to health insurance company for your own coverage.&#10;&#10;Health insurance covers medical expenses for the one with the insurance. It is very important to note that this category is only for your own health insurance as the business owner. Health insurance for employees falls under the Employee Benefits category. &#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Other Insurance" class="LargeText"/>
+                <ui:Label text="Used to record payments for insurance that covers the business as an entity.&#10;&#10;Insurance that covers property, equipment, and other business related aspects go in this category. Examples include fire insurance, property insurance, and worker&apos;s compensation insurance go here. Any insurance target to specific employees go into the employee benefits category.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Mortgage Interest" class="LargeText"/>
+                <ui:Label text="Used to record mortgage payments.&#10;&#10;Mortgage interest is the cost a lender charges on a loan or to refinance real estate. Any interest outside of property falls into other interest.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Other Interest" class="LargeText"/>
+                <ui:Label text="Used to record the repayment of loans and debts.&#10;&#10;All interest payments except for mortgage payments go into this category. If you finance the payment of anything, including equipment, software, and business credit cards; it goes here.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Legal &amp; Professional Fees" class="LargeText"/>
+                <ui:Label text="Used to record payment to professional services.&#10;&#10;This category is specific for what it refers to as a professional. Accountants, financial planners,  lawyers, and business consultants all fall into this category. The services usually require a high level degree to perform. If they don&apos;t, then the services would go into contract labor instead.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Office Expenses" class="LargeText"/>
+                <ui:Label text="Used to record the expense of office supplies used in the business.&#10;&#10;This category generally included everyday use items. Some examples include paper, writing utensils, small tools like calculators, and many more things. If you purchace office equipment that costs over $1000, like a printer, put it into other with a note. If the office supplies are bought with the intention of reselling them, use the inventory category instead.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Pension &amp; Profit Sharing" class="LargeText"/>
+                <ui:Label text="Used to record contributions to retirement and profit sharing plans.&#10;&#10;Retirement plans refer to agreements to pay retired employees after they retire, while profit sharing plans refer to the act of sharing an amount of profit to another. Expenses are recorded when you commit to the payment, not when money is actually transfered, so record pension payments when you are putting money into a retirement account rather than when you pay the retiree directly.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Rent of Machinery" class="LargeText"/>
+                <ui:Label text="Used to record rental payments for heavy machinery.&#10;&#10;This category is only used when you rent heavy machinery, such as excavators and cranes. Anything that is not a machine a construction company would use goes into other rent.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Other Rent" class="LargeText"/>
+                <ui:Label text="Used to record rental payments.&#10;&#10;This category is used to record any rental payments that are not heavy machinery, such as property. Rent of cars or computer equipent go into this category.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Repairs &amp; Maintenance" class="LargeText"/>
+                <ui:Label text="Used to record everyday repairs and maintenance to things.&#10;&#10;This category is broad and is used to record the repair of anything, such as cars, equipment, and property. However, if a repair is over $1,000 and significantly increases the initial efficiency of the item, you should put it into other with a note of the improvement instead. The expense of supplies used to maintain and repair items also go into this category.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Supplies" class="LargeText"/>
+                <ui:Label text="Used to record the purchase of supplies.&#10;&#10;This category is a catch-all for any supplies that are not included in office expenses or repairs and maintenance. It typically refers to supplies that are used in the process of creating products or providing services. Examples include  art supplies, restaurant ingredients, and miscellaneous supplies.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Taxes/Licenses" class="LargeText"/>
+                <ui:Label text="Used to record taxes and licenses required for running a business.&#10;&#10;Taxes are for expenses you pay to the government, such as property taxes and sales taxes when you sell a product. Licenses are permits required to run a business, such as a liquor license or professional licenses.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Travel" class="LargeText"/>
+                <ui:Label text="Used to record expenses related to traveling to places to conduct business.&#10;&#10;Expenses in this category include tolls and hotel fees used by the business. This category does not include expenses for personal vehicles unless the business pays for it directly. However, if you a business owner always use company money to pay for personal travel expenses, it would be more appropriate to put that into the other category as owner&apos;s withdraw instead.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Meals" class="LargeText"/>
+                <ui:Label text="Used to record the purchase of food for employees.&#10;&#10;It is important to note that this category only includes business related food purchases, such as buying meals or snacks during business hours. This does not include buying ingredients for a restaurant business, which goes into supplies instead. It also does not include personal groceries, which should go into the other category as owner&apos;s draw instead.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Utilities" class="LargeText"/>
+                <ui:Label text="Used to record constant expenses.&#10;&#10;Utilities are expenses that are being used constantly and consistantly. Examples include electricity, water and sewer, heating, and internet fees. You might think of utility companies as supplying you a constant supply of electricity at all times.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Wages Less Employee Credit" class="LargeText"/>
+                <ui:Label text="Used to record salaries paid to employees.&#10;&#10;Any person who works for you as a business owner is counted as an employee, including part time and seasonal employees. People who you hire for a specific job should be categorized as contract labor instead, even if it is a recurring contract. Any payment to employees that is outside of their normal pay, except for paid vacation, should go into employee Benefits instead.&#10;" class="MediumText wrap"/>
+            </ui:VisualElement>
+            <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
+                <ui:Label text="Other" class="LargeText"/>
+                <ui:Label text="Used for any expense that doesn&apos;t fit into any other category.&#10;&#10;Some common examples are the following:&#10;&#10;-Owner&apos;s Withdraw: Used for when you take money out of your business for personal use, such as gas or groceries.&#10;&#10;-Fixed Assets: Any purchase that costs over $1,000 and will last longer than a few years is considered a fixed asset and should go in other.&#10;&#10;-Subscriptions: Different from fees, this usually refers to things like magazines or software.&#10;&#10;-Training: Paying for training seminars and such for your employees.&#10;&#10;-Drug Tests: Payments for drug tests for potential new employees or routine inspections.&#10;&#10;-Uniforms: Usually refers to buying clothing or safety equipment for employees.&#10; " class="MediumText wrap"/>
+            </ui:VisualElement>
+        </ui:ScrollView>
     </ui:VisualElement>
 </ui:UXML>

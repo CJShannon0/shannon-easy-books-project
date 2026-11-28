@@ -32,6 +32,9 @@ public class UIManager : MonoBehaviour
     private ListView _summaryList;
     private Button _exportButton;
 
+    private DropdownField _helpDropdown;
+    private List<VisualElement> _helpPanels;
+
     private DropdownField _businessDropdown;
     private TextField _addBusinessField;
     private Button _addBusinessButton;
@@ -72,8 +75,10 @@ public class UIManager : MonoBehaviour
         _yearField = _root.Q<IntegerField>("YearIntField");
         _summaryTab = _root.Q<Tab>("SummaryScreen");
         _summaryList = _root.Q<ListView>("SummaryListView");
-       
         _exportButton = _root.Q<Button>("ExportButton");
+
+        _helpDropdown = _root.Q<DropdownField>("HelpDropdown");
+        _helpPanels = _root.Query<VisualElement>("HelpPanel").ToList();
 
         _addBusinessField = _root.Q<TextField>("AddBusinessField");
         _addBusinessButton = _root.Q<Button>("AddBusinessButton");
@@ -101,6 +106,8 @@ public class UIManager : MonoBehaviour
 
         _summaryTab.selected += (Tab tab) => UpdateSummary();
         _exportButton.clicked += () => ExportSummary();
+
+        _helpDropdown.RegisterValueChangedCallback(evt => FilterHelpScreen(_helpDropdown.index));
 
         _businessDropdown.RegisterValueChangedCallback(evt => UpdateBusiness());
         _addBusinessButton.clicked += () => AddBusiness();
@@ -235,5 +242,25 @@ public class UIManager : MonoBehaviour
             TransactionIO.SetTempVariablesForEditing(idField.value);
             OpenPopup(_editPopup);
         };
+    }
+
+    private void FilterHelpScreen(int index)
+    {
+        Debug.Log("filter help screen event triggered.");
+        foreach(VisualElement panel in _helpPanels)
+        {
+            panel.RemoveFromClassList("hidden");
+        }
+
+        if(index == 0) return;
+        index--;
+
+        for(int j = 0; j < _helpPanels.Count; j++)
+        {
+            if(index != j)
+            {
+                _helpPanels[j].AddToClassList("hidden");
+            }
+        }
     }
 }
