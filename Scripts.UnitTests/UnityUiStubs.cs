@@ -62,8 +62,17 @@ namespace UnityEngine.UIElements
             _children.Add(child);
         }
 
-        public void AddToClassList(string className) { }
-        public void RemoveFromClassList(string className) { }
+        private readonly HashSet<string> _classNames = new();
+
+        public void AddToClassList(string className)
+        {
+            _classNames.Add(className);
+        }
+
+        public void RemoveFromClassList(string className)
+        {
+            _classNames.Remove(className);
+        }
 
         public T? Q<T>(string name) where T : VisualElement
         {
@@ -77,6 +86,14 @@ namespace UnityEngine.UIElements
             return DescendantsAndSelf()
                 .OfType<T>()
                 .Where(element => element.name == name);
+        }
+
+        public IEnumerable<T> Query<T>(string name, string className) where T : VisualElement
+        {
+            return DescendantsAndSelf()
+                .OfType<T>()
+                .Where(element => element.name == name 
+                                    || element._classNames.Contains(className));
         }
 
         private IEnumerable<VisualElement> DescendantsAndSelf()

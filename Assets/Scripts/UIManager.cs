@@ -1,7 +1,4 @@
 using System.Collections.Generic;
-using System.ComponentModel.Design.Serialization;
-using System.Transactions;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -40,7 +37,7 @@ public class UIManager : MonoBehaviour
     private Button _addBusinessButton;
     private List<Button> _addTransButtons;
 
-
+    private List<Label> _messages;
 
     //Runs on startup
     public void Start()
@@ -117,6 +114,8 @@ public class UIManager : MonoBehaviour
             b.clicked += () => AddTransaction();
         }
 
+        _messages = _root.Query<Label>(null, className:"message").ToList();
+
         //Edit transaction buttons need to be registered need to be set after the list is contructed
     }
 
@@ -183,6 +182,7 @@ public class UIManager : MonoBehaviour
     private void AddBusiness()
     {
         Debug.Log("add business event triggered");
+        HideMessages();
 
         string newBusiness = _addBusinessField.value;
         if(newBusiness != null && !vars.businessesList.Contains(newBusiness))
@@ -191,16 +191,29 @@ public class UIManager : MonoBehaviour
             _addBusinessField.value = null;
             UpdateBusinessList();
         }
+        else if(newBusiness == null) return;
+        else
+        {
+            Label error = FilterMessageByName("BusinessSameNameError");
+            error.RemoveFromClassList("hidden");
+        }
     }
 
     private void AddTransaction()
     {
         Debug.Log("add transaction event triggered");
-        bool success = TransactionIO.InputTransaction();
-        if(success) ResetScriptableObject();
+        HideMessages();
+        List<int> success = TransactionIO.InputTransaction();
+
+        if(success.Count == 0) 
+        {
+            ResetScriptableObject();
+            
+        }
         else
         {
-            //create error message, not part of MVP
+            //create error message
+            
         }
         UpdateTransList();
     }
@@ -208,11 +221,10 @@ public class UIManager : MonoBehaviour
     private void CancelTransaction()
     {
         Debug.Log("cancel transaction event triggered");
+        HideMessages();
         ResetScriptableObject();
-        _transPopup.AddToClassList("hidden"); 
+        ClosePopup(_transPopup); 
         UpdateTransList();
-        //The transaction list is the only place this cancel button is
-        //If I were to scale the ui up, I would have to refactor this code.
     }
 
     private void EditTransaction()
@@ -262,5 +274,29 @@ public class UIManager : MonoBehaviour
                 _helpPanels[j].AddToClassList("hidden");
             }
         }
+    }
+
+    private void HideMessages()
+    {
+        foreach(Label m in _messages)
+        {
+            m.AddToClassList("hidden");
+        }
+    }
+
+    private Label FilterMessageByName(string name)
+    {
+        Debug.LogWarning(_messages.Count);
+        Debug.LogWarning(_messages[0].name);
+
+        foreach(Label l in _messages)
+        {
+            if(l.name == name)
+            {
+                return l;
+            }
+        }
+
+        return null;
     }
 }

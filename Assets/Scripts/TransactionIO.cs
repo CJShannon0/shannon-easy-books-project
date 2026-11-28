@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq.Expressions;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -38,15 +39,16 @@ public static class TransactionIO
         using (new FileStream(specificPath, FileMode.OpenOrCreate, FileAccess.Write)) { }    
     }
 
-    public static bool InputTransaction()
+    public static List<int> InputTransaction()
     {
         fileInput = new StreamWriter(specificPath, append: true);
         StringBuilder newTrans = new StringBuilder();
 
-        if(!TestVarFormats()) {
-            Debug.LogError("Test variable formats check failed.");
+        List<int> errors = TestVarFormats();
+        if(errors.Count != 0) {
+            //Debug.LogError("Test variable formats check failed.");
             fileInput.Close();
-            return false;
+            return errors;
         }
         try
         {      
@@ -65,9 +67,9 @@ public static class TransactionIO
         } 
         catch (Exception)
         {
-            Debug.LogError("StreamWriter failed to parse inputs.");
+            //Debug.LogError("StreamWriter failed to parse inputs.");
             fileInput.Close();
-            return false;
+            return new List<int>();
         }
 
         try
@@ -76,14 +78,14 @@ public static class TransactionIO
             fileInput.WriteLine(newTrans.ToString());
             fileInput.Flush();
             fileInput.Close();
-            Debug.Log("Successfully added Transaction");
-            return true;
+            //Debug.Log("Successfully added Transaction");
+            return new List<int>();
         } 
         catch (Exception)
         {   
-            Debug.LogError("StreamWriter could not write transaction to file");
+            //Debug.LogError("StreamWriter could not write transaction to file");
             fileInput.Close();
-            return false;
+            return new List<int>();
         }
     }
 
@@ -212,33 +214,49 @@ public static class TransactionIO
         return true;
     }
 
-    public static bool TestVarFormats()
+    public static List<int> TestVarFormats()
     {
+        List<int> errors = new List<int>();
+
         //test int/float variables
-        if(vars.amount < 0 ||
-            vars.category < 0)
+        if(vars.amount < 0)
         {
-            Debug.LogError("StreamWriter failed to parse amount or category.");
-            return false;
+            //Debug.LogError("StreamWriter failed to parse amount or category.");
+            errors.Add(1);
+        }
+
+        if(vars.category < 0)
+        {
+            errors.Add(2);
         }
 
         //test string vars for null
-        if(vars.vendor == null ||
-            vars.date == null)
+        if(vars.vendor == null)
         {
-            Debug.LogError("StreamWriter failed to parse vendor or date.");
-            return false;
+            //Debug.LogError("StreamWriter failed to parse vendor or date.");
+            errors.Add(3);
+        }
+        if(vars.date == null)
+        {
+            errors.Add(4);
         }
 
         //parse date for correct format
         DateTime dt;
         if (!DateTime.TryParseExact(vars.date, DateFormats, null, System.Globalization.DateTimeStyles.None, out dt))
         {
-            Debug.LogError("Date is not in the correct format");
-            return false;
+            //Debug.LogError("Date is not in the correct format");
+            errors.Add(5);
         }
 
-        return true;
+        if(errors.Count == 0)
+        {
+            return new List<int>();
+        }
+        else
+        {
+            return errors;
+        }
     }
 
     public static List<string> GetFileContents()
