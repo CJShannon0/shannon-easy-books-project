@@ -1,6 +1,8 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
     <Style src="project://database/Assets/UserInterface/CSS/style.uss?fileID=7433441132597879392&amp;guid=7f29b78d9de3572409fe914fc6b8af43&amp;type=3#style"/>
     <ui:VisualElement name="" style="flex-grow: 1;">
+        <ui:Label text="Select a category from the dropdown menu to filter the category."/>
+        <ui:DropdownField label="Category" choices="None,Sales,Services,Inventory,Advertising,Commissions/Fees,Contract Labor,Employee Benefits,Health Insurance,Other Insurance,Mortgage Interest,Other Interest,Legal &amp; Professional Fees,Office Expenses,Pension &amp; Profit Sharing,Rent of Machinery,Other Rent,Repairs &amp; Maintenance,Supplies,Taxes/Licenses,Travel,Meals,Utilities,Wages Less Employee Credit,Other" name="HelpDropdown" index="0" class="InputField"/>
         <ui:ScrollView>
             <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
                 <ui:Label text="Sales" class="LargeText"/>
@@ -47,7 +49,7 @@
                 <ui:Label text="Used to record the repayment of loans and debts.&#10;&#10;All interest payments except for mortgage payments go into this category. If you finance the payment of anything, including equipment, software, and business credit cards; it goes here.&#10;" class="MediumText wrap"/>
             </ui:VisualElement>
             <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
-                <ui:Label text="Legal and Professional Fees" class="LargeText"/>
+                <ui:Label text="Legal &amp; Professional Fees" class="LargeText"/>
                 <ui:Label text="Used to record payment to professional services.&#10;&#10;This category is specific for what it refers to as a professional. Accountants, financial planners,  lawyers, and business consultants all fall into this category. The services usually require a high level degree to perform. If they don&apos;t, then the services would go into contract labor instead.&#10;" class="MediumText wrap"/>
             </ui:VisualElement>
             <ui:VisualElement name="HelpPanel" style="flex-grow: 1;">
