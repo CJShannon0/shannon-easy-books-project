@@ -117,6 +117,8 @@ public static class TransactionIO
             category.text = Categories.categories[int.Parse(fields[3])];
             amount.value = float.Parse(fields[4]);
             notes.text = fields[5];
+
+            amount.formatString = "#,##0.00";
         };
         listView.Rebuild();
 

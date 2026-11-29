@@ -4,14 +4,14 @@
         <ui:VisualElement name="" class="Horizontal" style="flex-grow: 1;">
             <ui:Label text="January 1, 2026" name="DateText"/>
             <ui:VisualElement class="Horizontal" style="flex-grow: 1; justify-content: flex-end;">
-                <ui:Button text="Delete" name="DeleteButton"/>
-                <ui:Button text="Edit" name="EditButton"/>
+                <ui:Button text="Edit" name="EditButton" class="yellowBackground"/>
+                <ui:Button text="Delete" name="DeleteButton" class="redBackground"/>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:Label text="Vendor -------" name="VendorText"/>
         <ui:VisualElement name="" class="Horizontal" style="flex-grow: 1;">
             <ui:Label text="Category: " name="CategoryText"/>
-            <ui:FloatField label="" value="0" placeholder-text="0.00" name="AmountField"/>
+            <ui:FloatField label="" value="0" placeholder-text="0.00" name="AmountField" readonly="true"/>
         </ui:VisualElement>
         <ui:Foldout text="Notes" value="false">
             <ui:Label text="Notes Text" name="NotesText"/>

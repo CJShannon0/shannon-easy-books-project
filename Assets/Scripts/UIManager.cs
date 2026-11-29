@@ -99,6 +99,8 @@ public class UIManager : MonoBehaviour
 
         _messages = _root.Query<Label>(null, className:"message").ToList();
 
+        SetFloatFieldTextFormat(_root.Query<FloatField>().ToList());
+
         //Edit transaction buttons need to be set after the list is constructed
     }
 
@@ -397,5 +399,13 @@ public class UIManager : MonoBehaviour
         }
 
         return null;
+    }
+
+    private void SetFloatFieldTextFormat(List<FloatField> fields)
+    {
+        foreach(FloatField f in fields)
+        {
+            f.formatString = "#,##0.00";
+        }
     }
 }

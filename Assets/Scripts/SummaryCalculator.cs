@@ -29,6 +29,7 @@ public static class SummaryCalculator
             FloatField amount = record.Q<FloatField>("FloatField");
             amount.label = Categories.categories[index];
             amount.value = records[index];
+            amount.formatString = "#,##0.00";
         };
         listView.Rebuild();
         return true;

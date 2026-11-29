@@ -5,8 +5,8 @@
         <ui:DropdownField label="Business Selected" name="BusinessDropdown"/>
         <ui:Label text="&#10;&#10;&#10;"/>
         <ui:Label text="Add Business"/>
-        <ui:Label text="Business name is already in the list." name="BusinessSameNameError" class="message hidden" style="color: rgb(132, 17, 17);"/>
-        <ui:TextField label="" placeholder-text="name..." name="AddBusinessField" multiline="true" class="InputField" style="flex-direction: row-reverse;"/>
-        <ui:Button text="Add" name="AddBusinessButton" style="width: 50%; align-self: center;"/>
+        <ui:Label text="Business name is already in the list." name="BusinessSameNameError" class="message hidden redText"/>
+        <ui:TextField label="" placeholder-text="name..." name="AddBusinessField" class="InputField" style="flex-direction: row-reverse;"/>
+        <ui:Button text="Add" name="AddBusinessButton" class="greenBackground" style="width: 50%; align-self: center;"/>
     </ui:VisualElement>
 </ui:UXML>

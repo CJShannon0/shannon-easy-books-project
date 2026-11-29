@@ -20,7 +20,7 @@
             <ui:Button text="&gt;" name="YearButton_R"/>
         </ui:VisualElement>
         <ui:ListView name="SummaryListView" virtualization-method="DynamicHeight"/>
-        <ui:Button text="Export" name="ExportButton" style="align-self: flex-end;"/>
+        <ui:Button text="Export" name="ExportButton" class="yellowBackground" style="align-self: flex-end;"/>
     </ui:VisualElement>
     <ui:Instance template="ExportWebAlert" class="popup"/>
 </ui:UXML>
