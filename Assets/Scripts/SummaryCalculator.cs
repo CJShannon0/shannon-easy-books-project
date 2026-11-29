@@ -21,6 +21,8 @@ public static class SummaryCalculator
     }
     public static bool UpdateSummaryList(ListView listView)
     {
+        if(vars.businessIndex == -1) return false;
+
         float[] records = CalculateTotal(TransactionIO.GetFileContents());
         listView.itemsSource = records;
         listView.makeItem = () => template.CloneTree();
@@ -37,6 +39,8 @@ public static class SummaryCalculator
 
     public static void ExportSummary()
     {
+        if(vars.businessIndex == -1) return;
+
         Directory.CreateDirectory(generalPath);
         specificPath = Path.Combine(generalPath,vars.businessesList[vars.businessIndex] + "-" + vars.yearSelected + ".txt");
 

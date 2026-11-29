@@ -31,6 +31,8 @@ public static class TransactionIO
     }
     public static void UpdateIOPaths()
     {
+        if(vars.businessIndex == -1) return;
+
         fileInput?.Close();    
         fileOutput?.Close();
 
@@ -41,6 +43,13 @@ public static class TransactionIO
 
     public static List<int> InputTransaction()
     {
+        if(vars.businessIndex == -1)
+        {
+            List<int> e = new List<int>(1) {6};
+            Debug.Log(e[0]);
+            return e;
+        } 
+
         fileInput = new StreamWriter(specificPath, append: true);
         StringBuilder newTrans = new StringBuilder();
 
@@ -91,6 +100,8 @@ public static class TransactionIO
 
    public static bool UpdateTransactionList(ListView listView, Action<VisualElement> onItemCreated)
     {
+        if(vars.businessIndex == -1) return false;
+
         var records = new List<string[]>();
         listView.itemsSource = records;
         listView.makeItem = () =>
@@ -215,6 +226,22 @@ public static class TransactionIO
         return new List<int>();
     }
 
+    public static bool DeleteBusinessFile()
+    {
+        try
+        {
+            File.Delete(specificPath);
+            vars.businessIndex = -1;
+            vars.businessSelected = "";
+            return true;
+        }
+        catch
+        {
+            Debug.LogError("Failed to delete file");
+            return false;
+        }
+    }
+
     public static List<int> TestVarFormats()
     {
         List<int> errors = new List<int>();
@@ -263,6 +290,8 @@ public static class TransactionIO
 
     public static List<string> GetFileContents()
     {
+        if(vars.businessIndex == -1) return null;
+
         List<string> contents = new List<string>();
 
         StreamReader fileOutput = new StreamReader(specificPath);
@@ -280,6 +309,8 @@ public static class TransactionIO
 
     private static int GetNumEntries()
     {
+        if(vars.businessIndex == -1) return 0;
+
         return GetFileContents().Count;
     }
 
