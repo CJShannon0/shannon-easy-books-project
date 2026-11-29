@@ -14,11 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UIVariables
   businessesList:
   - None
-  - Test
-  businessSelected: None
-  businessIndex: 0
+  - test1
+  - test2
+  businessSelected: test1
+  businessIndex: 1
   yearSelected: 2026
-  idSelected: 1
+  idSelected: 2
   vendor: 
   date: 
   amount: 0

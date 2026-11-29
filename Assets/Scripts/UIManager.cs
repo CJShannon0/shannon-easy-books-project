@@ -243,6 +243,7 @@ public class UIManager : MonoBehaviour
         {
             vars.businessesList.Add(newBusiness);
             _addBusinessField.value = null;
+            vars.businessIndex++;
             UpdateBusinessList();
         }
         else if(newBusiness == null) return;
@@ -260,6 +261,7 @@ public class UIManager : MonoBehaviour
         vars.businessesList.Remove(deletedBusiness);
         _businessDropdown.choices.Remove(deletedBusiness);
         _businessDropdown.index = -1;
+        ClosePopup(_deleteBusinessPopup);
     }
 
     private void AddTransaction()
