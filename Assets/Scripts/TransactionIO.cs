@@ -138,6 +138,7 @@ public static class TransactionIO
 
         fileOutput = new StreamReader(specificPath);    
 
+        //actually adding items to the list view
         try
         {
             var line = fileOutput.ReadLine();
@@ -235,6 +236,7 @@ public static class TransactionIO
 
     public static bool DeleteBusinessFile()
     {
+        //Debug.Log(specificPath);
         try
         {
             File.Delete(specificPath);
