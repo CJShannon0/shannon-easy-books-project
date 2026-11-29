@@ -208,14 +208,53 @@ public class UIManager : MonoBehaviour
         if(success.Count == 0) 
         {
             ResetScriptableObject();
-            
+            UpdateTransList();
         }
         else
         {
+            Label error;
             //create error message
-            
+            //Amount < 0
+            if(success.Contains(1))
+            {
+                error = FilterMessageByName("HomeAmountNegativeError");
+                error.RemoveFromClassList("hidden");
+                error = FilterMessageByName("TransAmountNegativeError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Category Empty
+            if(success.Contains(2))
+            {
+                error = FilterMessageByName("HomeCategoryNullError");
+                error.RemoveFromClassList("hidden");
+                error = FilterMessageByName("TransCategoryNullError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Vendor null
+            if(success.Contains(3))
+            {
+                error = FilterMessageByName("HomeVendorNullError");
+                error.RemoveFromClassList("hidden");
+                error = FilterMessageByName("TransVendorNullError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Date null
+            if(success.Contains(4))
+            {
+                error = FilterMessageByName("HomeDateNullError");
+                error.RemoveFromClassList("hidden");
+                error = FilterMessageByName("TransDateNullError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Date format
+            if(success.Contains(5))
+            {
+                error = FilterMessageByName("HomeDateFormatError");
+                error.RemoveFromClassList("hidden");
+                error = FilterMessageByName("TransDateFormatError");
+                error.RemoveFromClassList("hidden");
+            }
         }
-        UpdateTransList();
     }
 
     private void CancelTransaction()
@@ -230,9 +269,49 @@ public class UIManager : MonoBehaviour
     private void EditTransaction()
     {
         Debug.Log("edit transaction event triggered");
-        TransactionIO.EditTransaction(vars.idSelected);
-        UpdateTransList();
-        ClosePopup(_editPopup);
+        List<int> success = TransactionIO.EditTransaction(vars.idSelected);
+
+        if(success.Count == 0) 
+        {
+            ClosePopup(_editPopup);
+            ResetScriptableObject();
+            UpdateTransList();
+        }
+        else
+        {
+            Label error;
+            //create error message
+            //Amount < 0
+            if(success.Contains(1))
+            {
+                error = FilterMessageByName("EditAmountNegativeError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Category Empty
+            if(success.Contains(2))
+            {
+                error = FilterMessageByName("EditCategoryNullError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Vendor null
+            if(success.Contains(3))
+            {
+                error = FilterMessageByName("EditVendorNullError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Date null
+            if(success.Contains(4))
+            {
+                error = FilterMessageByName("EditDateNullError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Date format
+            if(success.Contains(5))
+            {
+                error = FilterMessageByName("EditDateFormatError");
+                error.RemoveFromClassList("hidden");
+            }
+        }
     }
 
     private void DeleteTransaction(int id)
@@ -286,8 +365,6 @@ public class UIManager : MonoBehaviour
 
     private Label FilterMessageByName(string name)
     {
-        Debug.LogWarning(_messages.Count);
-        Debug.LogWarning(_messages[0].name);
 
         foreach(Label l in _messages)
         {

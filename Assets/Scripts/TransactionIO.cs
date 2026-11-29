@@ -178,12 +178,17 @@ public static class TransactionIO
         return true;
     }
 
-    public static bool EditTransaction(int id)
+    public static List<int> EditTransaction(int id)
     {
         List<string> records = GetFileContents();
 
+        List<int> errors = TestVarFormats();
+        if(errors.Count != 0) {
+            //Debug.LogError("Test variable formats check failed.");
+            return errors;
+        }
+
         listLength = 0;
-        
         //StreamWriter is used to clear the contents of the file for rewriting.
         StreamWriter newFileInput = new StreamWriter(specificPath,false);
         newFileInput.Close();
@@ -204,14 +209,8 @@ public static class TransactionIO
             }
         }
 
-        vars.date = null;
-        vars.vendor = null;
-        vars.category = 0;
-        vars.amount = 0;
-        vars.notes = null;
         listLength = records.Count;
-
-        return true;
+        return new List<int>();
     }
 
     public static List<int> TestVarFormats()
@@ -219,7 +218,7 @@ public static class TransactionIO
         List<int> errors = new List<int>();
 
         //test int/float variables
-        if(vars.amount < 0)
+        if(vars.amount <= 0)
         {
             //Debug.LogError("StreamWriter failed to parse amount or category.");
             errors.Add(1);
@@ -231,19 +230,20 @@ public static class TransactionIO
         }
 
         //test string vars for null
-        if(vars.vendor == null)
+        if(vars.vendor == null || vars.vendor == "")
         {
             //Debug.LogError("StreamWriter failed to parse vendor or date.");
             errors.Add(3);
         }
-        if(vars.date == null)
+
+        DateTime dt;
+        if(vars.date == null || vars.date == "")
         {
             errors.Add(4);
         }
 
         //parse date for correct format
-        DateTime dt;
-        if (!DateTime.TryParseExact(vars.date, DateFormats, null, System.Globalization.DateTimeStyles.None, out dt))
+        else if (!DateTime.TryParseExact(vars.date, DateFormats, null, System.Globalization.DateTimeStyles.None, out dt))
         {
             //Debug.LogError("Date is not in the correct format");
             errors.Add(5);
