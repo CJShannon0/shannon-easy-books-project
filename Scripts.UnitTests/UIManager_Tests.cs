@@ -177,6 +177,26 @@ public class UIManager_Tests
     #endregion
     #region Transaction IO Tests
 
+    [Fact]
+    public void SortByDate_ReturnsRecordsInChronologicalOrder()
+    {
+        var records = new List<string[]>
+        {
+            new[] { "1", "04/15/2024" },
+            new[] { "2", "01/02/2024" },
+            new[] { "3", "01/02/2024" }
+        };
+        var sortByDate = typeof(TransactionIO).GetMethod(
+            "SortByDate",
+            BindingFlags.Static | BindingFlags.NonPublic);
+
+        Assert.NotNull(sortByDate);
+        var sortedRecords = Assert.IsType<List<string[]>>(
+            sortByDate.Invoke(null, new object[] { records }));
+
+        Assert.Equal(new[] { "2", "3", "1" }, sortedRecords.Select(record => record[0]));
+    }
+
     [Theory]
     [InlineData("1/2/2024")]
     [InlineData("01/2/2024")]

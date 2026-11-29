@@ -32,7 +32,7 @@
 .Horizontal {
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     -unity-text-align: middle-left;
 }
 
@@ -231,4 +231,11 @@ TabView {
 
 .yellowBackground {
     background-color: var(--color-yellow);
+}
+
+.YearSelectorButton {
+    max-width: 72px;
+    min-width: 72px;
+    max-height: none;
+    -unity-text-align: upper-center;
 }

@@ -138,6 +138,7 @@ namespace UnityEngine.UIElements
         public CollectionVirtualizationMethod virtualizationMethod { get; set; }
 
         public void Rebuild() { }
+        public void RefreshItems() { }
     }
 
     public class Button : VisualElement
@@ -152,6 +153,8 @@ namespace UnityEngine.UIElements
         public IntegerField(string name) : base(name) { }
 
         public int value { get; set; }
+
+        public void RegisterValueChangedCallback(Action<ChangeEvent<int>> callback) { }
     }
 
     public class FloatField : VisualElement

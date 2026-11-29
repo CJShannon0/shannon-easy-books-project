@@ -26,9 +26,6 @@ public class UIManager : MonoBehaviour
     private Button _confirmDeleteButton;
     private Button _closeDeletePopupButton;
 
-    private Button _year_L;
-    private Button _year_R;
-    private IntegerField _yearField;
     private Tab _summaryTab;
     private ListView _summaryList;
     private Button _exportButton;
@@ -50,6 +47,10 @@ public class UIManager : MonoBehaviour
     private Button _closeDeleteBusinessessPopupButon;
 
     private List<Label> _messages;
+
+    private List<Button> _year_L;
+    private List<Button> _year_R;
+    private List<IntegerField> _yearField;
 
     //Runs on startup
     public void Start()
@@ -83,9 +84,6 @@ public class UIManager : MonoBehaviour
         _confirmDeleteButton = _root.Q<Button>("ConfirmDeleteButton");
         _closeDeletePopupButton = _root.Q<Button>("CancelDeleteButton");
 
-        _year_L = _root.Q<Button>("YearButton_L");
-        _year_R = _root.Q<Button>("YearButton_R");
-        _yearField = _root.Q<IntegerField>("YearIntField");
         _summaryTab = _root.Q<Tab>("SummaryScreen");
         _summaryList = _root.Q<ListView>("SummaryListView");
         _exportButton = _root.Q<Button>("ExportButton");
@@ -109,6 +107,10 @@ public class UIManager : MonoBehaviour
 
         _messages = _root.Query<Label>(null, className:"message").ToList();
 
+        _year_L = _root.Query<Button>("YearButton_L").ToList();
+        _year_R = _root.Query<Button>("YearButton_R").ToList();
+        _yearField = _root.Query<IntegerField>("YearField").ToList();
+
         SetFloatFieldTextFormat(_root.Query<FloatField>().ToList());
 
         //Edit transaction buttons need to be set after the list is constructed
@@ -116,11 +118,6 @@ public class UIManager : MonoBehaviour
 
     private void RegisterUICallbacks()
     {
-        _year_L.clicked += () => ChangeYear(-1);        
-        _year_R.clicked += () => ChangeYear(1);
-        //_yearField.RegisterValueChangedCallback(evt => UpdateSummary());
-        //This event triggers before the scriptable object is updated so I can't use it.
-
         _transListTab.selected += (Tab tab) => UpdateTransList();
         _openAddTransPopupButton.clicked += () => OpenPopup(_transPopup);
         _closeAddTransPopupButton.clicked += () => ClosePopup(_transPopup);
@@ -145,10 +142,11 @@ public class UIManager : MonoBehaviour
         _confirmDeleteBusinessButton.clicked += () => DeleteBusiness();
         _closeDeleteBusinessessPopupButon.clicked += () => ClosePopup(_deleteBusinessPopup);
 
-        foreach(Button b in _addTransButtons)
-        {
-            b.clicked += () => AddTransaction();
-        }
+        foreach(Button b in _addTransButtons) b.clicked += () => AddTransaction();
+
+        foreach(Button b in _year_L) b.clicked += () => ChangeYear(-1);        
+        foreach(Button b in _year_R) b.clicked += () => ChangeYear(1);
+        foreach(IntegerField f in _yearField) f.RegisterValueChangedCallback(evt => SetYear());
 
         //Edit and delete transaction buttons need to be registered need to be set after the list is contructed
     }
@@ -163,9 +161,14 @@ public class UIManager : MonoBehaviour
     }
     private void ChangeYear(int amount)
     {
-        Debug.Log("change year event triggered");
         vars.yearSelected += amount;
+    }
+
+    private void SetYear()
+    {
+        Debug.Log("change year event triggered");
         UpdateSummary();
+        UpdateTransList();
     }
 
     private void UpdateTransList()
