@@ -26,9 +26,6 @@ public class UIManager : MonoBehaviour
     private Button _confirmDeleteButton;
     private Button _closeDeletePopupButton;
 
-    private Button _year_L;
-    private Button _year_R;
-    private IntegerField _yearField;
     private Tab _summaryTab;
     private ListView _summaryList;
     private Button _exportButton;
@@ -44,7 +41,16 @@ public class UIManager : MonoBehaviour
     private Button _addBusinessButton;
     private List<Button> _addTransButtons;
 
+    private VisualElement _deleteBusinessPopup;
+    private Button _openDeleteBusinessPopupButton;
+    private Button _confirmDeleteBusinessButton;
+    private Button _closeDeleteBusinessessPopupButon;
+
     private List<Label> _messages;
+
+    private List<Button> _year_L;
+    private List<Button> _year_R;
+    private List<IntegerField> _yearField;
 
     //Runs on startup
     public void Start()
@@ -78,9 +84,6 @@ public class UIManager : MonoBehaviour
         _confirmDeleteButton = _root.Q<Button>("ConfirmDeleteButton");
         _closeDeletePopupButton = _root.Q<Button>("CancelDeleteButton");
 
-        _year_L = _root.Q<Button>("YearButton_L");
-        _year_R = _root.Q<Button>("YearButton_R");
-        _yearField = _root.Q<IntegerField>("YearIntField");
         _summaryTab = _root.Q<Tab>("SummaryScreen");
         _summaryList = _root.Q<ListView>("SummaryListView");
         _exportButton = _root.Q<Button>("ExportButton");
@@ -95,20 +98,26 @@ public class UIManager : MonoBehaviour
         _addBusinessButton = _root.Q<Button>("AddBusinessButton");
         _businessDropdown = _root.Q<DropdownField>("BusinessDropdown");
 
+        _deleteBusinessPopup = _root.Q<VisualElement>("DeleteBusinessPopup");
+        _openDeleteBusinessPopupButton = _root.Q<Button>("DeleteBusinessButton");
+        _confirmDeleteBusinessButton = _root.Q<Button>("ConfirmDeleteBusinessButton");
+        _closeDeleteBusinessessPopupButon = _root.Q<Button>("CancelDeleteBusinessButton");
+
         _addTransButtons = _root.Query<Button>("AddTransactionButton").ToList();
 
         _messages = _root.Query<Label>(null, className:"message").ToList();
+
+        _year_L = _root.Query<Button>("YearButton_L").ToList();
+        _year_R = _root.Query<Button>("YearButton_R").ToList();
+        _yearField = _root.Query<IntegerField>("YearField").ToList();
+
+        SetFloatFieldTextFormat(_root.Query<FloatField>().ToList());
 
         //Edit transaction buttons need to be set after the list is constructed
     }
 
     private void RegisterUICallbacks()
     {
-        _year_L.clicked += () => ChangeYear(-1);        
-        _year_R.clicked += () => ChangeYear(1);
-        //_yearField.RegisterValueChangedCallback(evt => UpdateSummary());
-        //This event triggers before the scriptable object is updated so I can't use it.
-
         _transListTab.selected += (Tab tab) => UpdateTransList();
         _openAddTransPopupButton.clicked += () => OpenPopup(_transPopup);
         _closeAddTransPopupButton.clicked += () => ClosePopup(_transPopup);
@@ -129,10 +138,15 @@ public class UIManager : MonoBehaviour
         _businessDropdown.RegisterValueChangedCallback(evt => UpdateBusiness());
         _addBusinessButton.clicked += () => AddBusiness();
 
-        foreach(Button b in _addTransButtons)
-        {
-            b.clicked += () => AddTransaction();
-        }
+        _openDeleteBusinessPopupButton.clicked += () => OpenPopup(_deleteBusinessPopup);
+        _confirmDeleteBusinessButton.clicked += () => DeleteBusiness();
+        _closeDeleteBusinessessPopupButon.clicked += () => ClosePopup(_deleteBusinessPopup);
+
+        foreach(Button b in _addTransButtons) b.clicked += () => AddTransaction();
+
+        foreach(Button b in _year_L) b.clicked += () => ChangeYear(-1);        
+        foreach(Button b in _year_R) b.clicked += () => ChangeYear(1);
+        foreach(IntegerField f in _yearField) f.RegisterValueChangedCallback(evt => SetYear());
 
         //Edit and delete transaction buttons need to be registered need to be set after the list is contructed
     }
@@ -147,9 +161,14 @@ public class UIManager : MonoBehaviour
     }
     private void ChangeYear(int amount)
     {
-        Debug.Log("change year event triggered");
         vars.yearSelected += amount;
+    }
+
+    private void SetYear()
+    {
+        Debug.Log("change year event triggered");
         UpdateSummary();
+        UpdateTransList();
     }
 
     private void UpdateTransList()
@@ -201,7 +220,16 @@ public class UIManager : MonoBehaviour
     {
         Debug.Log("update business event triggered");
         vars.businessIndex = _businessDropdown.index;
-        vars.businessSelected = vars.businessesList[vars.businessIndex];
+
+        if(vars.businessIndex == -1)
+        {
+            vars.businessSelected = "";
+        }
+        else
+        {
+            vars.businessSelected = vars.businessesList[vars.businessIndex];
+        }
+
         TransactionIO.UpdateIOPaths();
     }
 
@@ -223,6 +251,15 @@ public class UIManager : MonoBehaviour
             Label error = FilterMessageByName("BusinessSameNameError");
             error.RemoveFromClassList("hidden");
         }
+    }
+
+    private void DeleteBusiness()
+    {
+        string deletedBusiness = vars.businessSelected;
+        TransactionIO.DeleteBusinessFile();
+        vars.businessesList.Remove(deletedBusiness);
+        _businessDropdown.choices.Remove(deletedBusiness);
+        _businessDropdown.index = -1;
     }
 
     private void AddTransaction()
@@ -280,6 +317,13 @@ public class UIManager : MonoBehaviour
                 error = FilterMessageByName("TransDateFormatError");
                 error.RemoveFromClassList("hidden");
             }
+            if(success.Contains(6))
+            {
+                error = FilterMessageByName("HomeNoBusinessSelectedError");
+                error.RemoveFromClassList("hidden");
+                error = FilterMessageByName("TransNoBusinessSelectedError");
+                error.RemoveFromClassList("hidden");
+            }
         }
     }
 
@@ -326,6 +370,11 @@ public class UIManager : MonoBehaviour
             if(success.Contains(5))
             {
                 error = FilterMessageByName("EditDateFormatError");
+                error.RemoveFromClassList("hidden");
+            }
+            if(success.Contains(6))
+            {
+                error = FilterMessageByName("EditNoBusinessSelectedError");
                 error.RemoveFromClassList("hidden");
             }
         }
@@ -397,5 +446,13 @@ public class UIManager : MonoBehaviour
         }
 
         return null;
+    }
+
+    private void SetFloatFieldTextFormat(List<FloatField> fields)
+    {
+        foreach(FloatField f in fields)
+        {
+            f.formatString = "#,##0.00";
+        }
     }
 }

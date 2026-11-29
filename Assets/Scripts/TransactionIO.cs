@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Linq.Expressions;
 using System.Text;
 using UnityEngine;
@@ -31,6 +32,8 @@ public static class TransactionIO
     }
     public static void UpdateIOPaths()
     {
+        if(vars.businessIndex == -1) return;
+
         fileInput?.Close();    
         fileOutput?.Close();
 
@@ -41,6 +44,12 @@ public static class TransactionIO
 
     public static List<int> InputTransaction()
     {
+        if(vars.businessIndex == -1)
+        {
+            List<int> e = new List<int>(1) {6};
+            return e;
+        } 
+
         fileInput = new StreamWriter(specificPath, append: true);
         StringBuilder newTrans = new StringBuilder();
 
@@ -91,8 +100,13 @@ public static class TransactionIO
 
    public static bool UpdateTransactionList(ListView listView, Action<VisualElement> onItemCreated)
     {
+        if(vars.businessIndex == -1) return false;
+
         var records = new List<string[]>();
         listView.itemsSource = records;
+        listView.RefreshItems();
+
+        //Preparation for creating list view.
         listView.makeItem = () =>
         {
             VisualElement record = template.CloneTree();
@@ -117,6 +131,8 @@ public static class TransactionIO
             category.text = Categories.categories[int.Parse(fields[3])];
             amount.value = float.Parse(fields[4]);
             notes.text = fields[5];
+
+            amount.formatString = "#,##0.00";
         };
         listView.Rebuild();
 
@@ -130,6 +146,10 @@ public static class TransactionIO
                 records.Add(line.Split(",", 6));
                 line = fileOutput.ReadLine();
             }
+
+            records = FilterByYear(records);
+            records = SortByDate(records);
+            listView.itemsSource = records;
         }
         catch (Exception e)
         {
@@ -213,6 +233,22 @@ public static class TransactionIO
         return new List<int>();
     }
 
+    public static bool DeleteBusinessFile()
+    {
+        try
+        {
+            File.Delete(specificPath);
+            vars.businessIndex = -1;
+            vars.businessSelected = "";
+            return true;
+        }
+        catch
+        {
+            Debug.LogError("Failed to delete file");
+            return false;
+        }
+    }
+
     public static List<int> TestVarFormats()
     {
         List<int> errors = new List<int>();
@@ -261,6 +297,8 @@ public static class TransactionIO
 
     public static List<string> GetFileContents()
     {
+        if(vars.businessIndex == -1) return null;
+
         List<string> contents = new List<string>();
 
         StreamReader fileOutput = new StreamReader(specificPath);
@@ -278,6 +316,8 @@ public static class TransactionIO
 
     private static int GetNumEntries()
     {
+        if(vars.businessIndex == -1) return 0;
+
         return GetFileContents().Count;
     }
 
@@ -295,5 +335,31 @@ public static class TransactionIO
         vars.notes = fields[5];
 
         return true;
+    }
+
+    private static List<string[]> FilterByYear(List<string[]> records)
+    {
+        List<string[]> newRecords = new List<string[]>();
+
+        for(int i = 0; i < records.Count; i++)
+        {
+            if(int.Parse(records[i][1].Split("/")[2]) == vars.yearSelected)
+            {
+                newRecords.Add(records[i]);
+            }
+        }
+
+        return newRecords;
+    }
+
+    private static List<string[]> SortByDate(List<string[]> records)
+    {
+        return records
+            .OrderBy(record => DateTime.ParseExact(
+                record[1],
+                DateFormats,
+                System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.None))
+            .ToList();
     }
 }

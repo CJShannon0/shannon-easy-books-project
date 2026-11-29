@@ -3,7 +3,7 @@
     <ui:VisualElement name="DeleteTransactionPopup" class="Canvas hidden">
         <ui:Label text="Are you sure you want&#10;to delete this transaction?" class="LargeText" style="-unity-text-align: upper-center;"/>
         <ui:VisualElement class="Horizontal" style="flex-grow: 1; justify-content: center;">
-            <ui:Button text="Confirm" name="ConfirmDeleteButton"/>
+            <ui:Button text="Confirm" name="ConfirmDeleteButton" class="redBackground"/>
             <ui:VisualElement style="flex-grow: 1; max-width: 5%;"/>
             <ui:Button text="Cancel" name="CancelDeleteButton"/>
         </ui:VisualElement>

@@ -7,6 +7,9 @@
     --color-hover: rgb(238, 238, 238);
     --color-pressed: rgb(221, 221, 221);
     --color-disabled: rgb(153, 153, 153);
+    --color-green: rgb(26, 147, 26);
+    --color-red: rgb(161, 28, 28);
+    --color-yellow: rgb(206, 206, 29);
     --size-small: 36px;
     --size-medium: 48px;
     --size-large: 56px;
@@ -29,7 +32,7 @@
 .Horizontal {
     flex-direction: row;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     -unity-text-align: middle-left;
 }
 
@@ -206,4 +209,33 @@ TabView {
 .message {
     -unity-text-align: upper-center;
     font-size: 36px;
+}
+
+.redText {
+    color: var(--color-red);
+}
+
+.redBackground {
+    background-color: var(--color-red);
+    color: var(--color-background);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: var(--color-text);
+}
+
+.greenBackground {
+    background-color: var(--color-green);
+    color: var(--color-background);
+    -unity-text-outline-width: 1px;
+    -unity-text-outline-color: var(--color-text);
+}
+
+.yellowBackground {
+    background-color: var(--color-yellow);
+}
+
+.YearSelectorButton {
+    max-width: 72px;
+    min-width: 72px;
+    max-height: none;
+    -unity-text-align: upper-center;
 }

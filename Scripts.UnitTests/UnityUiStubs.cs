@@ -87,6 +87,11 @@ namespace UnityEngine.UIElements
                 .FirstOrDefault(element => element.name == name);
         }
 
+        public IEnumerable<T> Query<T>() where T : VisualElement
+        {
+            return DescendantsAndSelf().OfType<T>();
+        }
+
         public IEnumerable<T> Query<T>(string name) where T : VisualElement
         {
             return DescendantsAndSelf()
@@ -133,6 +138,7 @@ namespace UnityEngine.UIElements
         public CollectionVirtualizationMethod virtualizationMethod { get; set; }
 
         public void Rebuild() { }
+        public void RefreshItems() { }
     }
 
     public class Button : VisualElement
@@ -147,6 +153,8 @@ namespace UnityEngine.UIElements
         public IntegerField(string name) : base(name) { }
 
         public int value { get; set; }
+
+        public void RegisterValueChangedCallback(Action<ChangeEvent<int>> callback) { }
     }
 
     public class FloatField : VisualElement
@@ -155,6 +163,7 @@ namespace UnityEngine.UIElements
 
         public string label { get; set; } = string.Empty;
         public float value { get; set; }
+        public string formatString { get; set; } = string.Empty;
     }
 
     public class TextField : VisualElement
