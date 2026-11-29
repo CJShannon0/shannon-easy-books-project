@@ -17,6 +17,7 @@ It is designed to be simple to use, so somebody not familiar with finances shoul
 - Changing the aspect ratio might break how the user interface looks, user interface was designed for 1920x1080 aspect ratio.
 - Cannot create subcategories for the 'other' category. (Use notes to note subcategory)
 - Web build cannot manipulate files on your computer. If you want to export files, use the windows or mac versions.
+- You may need to zoom out on your browser window to see the full web application.
 
 ## Getting Started
 
