@@ -1,7 +1,4 @@
 using System.Collections.Generic;
-using System.ComponentModel.Design.Serialization;
-using System.Transactions;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -25,12 +22,19 @@ public class UIManager : MonoBehaviour
     private Button _editTransButton;
     private Button _closeEditTransPopupButton;
 
+    private VisualElement _deletePopup;
+    private Button _confirmDeleteButton;
+    private Button _closeDeletePopupButton;
+
     private Button _year_L;
     private Button _year_R;
     private IntegerField _yearField;
     private Tab _summaryTab;
     private ListView _summaryList;
     private Button _exportButton;
+
+    private VisualElement _exportWebPopup;
+    private Button _closeWebPopupButton;
 
     private DropdownField _helpDropdown;
     private List<VisualElement> _helpPanels;
@@ -40,7 +44,7 @@ public class UIManager : MonoBehaviour
     private Button _addBusinessButton;
     private List<Button> _addTransButtons;
 
-
+    private List<Label> _messages;
 
     //Runs on startup
     public void Start()
@@ -70,12 +74,19 @@ public class UIManager : MonoBehaviour
         _editTransButton = _root.Q<Button>("EditTransactionButton");
         _closeEditTransPopupButton = _root.Q<Button>("CloseEditTransactionPopupButton");
 
+        _deletePopup = _root.Q<VisualElement>("DeleteTransactionPopup");
+        _confirmDeleteButton = _root.Q<Button>("ConfirmDeleteButton");
+        _closeDeletePopupButton = _root.Q<Button>("CancelDeleteButton");
+
         _year_L = _root.Q<Button>("YearButton_L");
         _year_R = _root.Q<Button>("YearButton_R");
         _yearField = _root.Q<IntegerField>("YearIntField");
         _summaryTab = _root.Q<Tab>("SummaryScreen");
         _summaryList = _root.Q<ListView>("SummaryListView");
         _exportButton = _root.Q<Button>("ExportButton");
+
+        _exportWebPopup = _root.Q<VisualElement>("ExportWebPopup");
+        _closeWebPopupButton = _root.Q<Button>("CloseExportPopupButton");
 
         _helpDropdown = _root.Q<DropdownField>("HelpDropdown");
         _helpPanels = _root.Query<VisualElement>("HelpPanel").ToList();
@@ -85,6 +96,8 @@ public class UIManager : MonoBehaviour
         _businessDropdown = _root.Q<DropdownField>("BusinessDropdown");
 
         _addTransButtons = _root.Query<Button>("AddTransactionButton").ToList();
+
+        _messages = _root.Query<Label>(null, className:"message").ToList();
 
         //Edit transaction buttons need to be set after the list is constructed
     }
@@ -104,8 +117,12 @@ public class UIManager : MonoBehaviour
         _closeEditTransPopupButton.clicked += () => ClosePopup(_editPopup);
         _closeEditTransPopupButton.clicked += () => ResetScriptableObject();
 
+        _confirmDeleteButton.clicked += () => DeleteTransaction();
+        _closeDeletePopupButton.clicked += () => ClosePopup(_deletePopup);
+
         _summaryTab.selected += (Tab tab) => UpdateSummary();
         _exportButton.clicked += () => ExportSummary();
+        _closeWebPopupButton.clicked += () => ClosePopup(_exportWebPopup);
 
         _helpDropdown.RegisterValueChangedCallback(evt => FilterHelpScreen(_helpDropdown.index));
 
@@ -117,7 +134,7 @@ public class UIManager : MonoBehaviour
             b.clicked += () => AddTransaction();
         }
 
-        //Edit transaction buttons need to be registered need to be set after the list is contructed
+        //Edit and delete transaction buttons need to be registered need to be set after the list is contructed
     }
 
     private void ResetScriptableObject()
@@ -160,7 +177,15 @@ public class UIManager : MonoBehaviour
     private void ExportSummary()
     {
         Debug.Log("export summary event triggered");
-        SummaryCalculator.ExportSummary();
+
+        if (Application.platform == RuntimePlatform.WebGLPlayer)
+        {
+            OpenPopup(_exportWebPopup);
+        }
+        else
+        {
+            SummaryCalculator.ExportSummary();   
+        }
     }
 
     //Used to populate dropdown menu
@@ -183,6 +208,7 @@ public class UIManager : MonoBehaviour
     private void AddBusiness()
     {
         Debug.Log("add business event triggered");
+        HideMessages();
 
         string newBusiness = _addBusinessField.value;
         if(newBusiness != null && !vars.businessesList.Contains(newBusiness))
@@ -191,42 +217,125 @@ public class UIManager : MonoBehaviour
             _addBusinessField.value = null;
             UpdateBusinessList();
         }
+        else if(newBusiness == null) return;
+        else
+        {
+            Label error = FilterMessageByName("BusinessSameNameError");
+            error.RemoveFromClassList("hidden");
+        }
     }
 
     private void AddTransaction()
     {
         Debug.Log("add transaction event triggered");
-        bool success = TransactionIO.InputTransaction();
-        if(success) ResetScriptableObject();
+        HideMessages();
+        List<int> success = TransactionIO.InputTransaction();
+
+        if(success.Count == 0) 
+        {
+            ResetScriptableObject();
+            UpdateTransList();
+        }
         else
         {
-            //create error message, not part of MVP
+            Label error;
+            //create error message
+            //Amount < 0
+            if(success.Contains(1))
+            {
+                error = FilterMessageByName("HomeAmountNegativeError");
+                error.RemoveFromClassList("hidden");
+                error = FilterMessageByName("TransAmountNegativeError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Category Empty
+            if(success.Contains(2))
+            {
+                error = FilterMessageByName("HomeCategoryNullError");
+                error.RemoveFromClassList("hidden");
+                error = FilterMessageByName("TransCategoryNullError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Vendor null
+            if(success.Contains(3))
+            {
+                error = FilterMessageByName("HomeVendorNullError");
+                error.RemoveFromClassList("hidden");
+                error = FilterMessageByName("TransVendorNullError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Date null
+            if(success.Contains(4))
+            {
+                error = FilterMessageByName("HomeDateNullError");
+                error.RemoveFromClassList("hidden");
+                error = FilterMessageByName("TransDateNullError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Date format
+            if(success.Contains(5))
+            {
+                error = FilterMessageByName("HomeDateFormatError");
+                error.RemoveFromClassList("hidden");
+                error = FilterMessageByName("TransDateFormatError");
+                error.RemoveFromClassList("hidden");
+            }
         }
-        UpdateTransList();
-    }
-
-    private void CancelTransaction()
-    {
-        Debug.Log("cancel transaction event triggered");
-        ResetScriptableObject();
-        _transPopup.AddToClassList("hidden"); 
-        UpdateTransList();
-        //The transaction list is the only place this cancel button is
-        //If I were to scale the ui up, I would have to refactor this code.
     }
 
     private void EditTransaction()
     {
         Debug.Log("edit transaction event triggered");
-        TransactionIO.EditTransaction(vars.idSelected);
-        UpdateTransList();
-        ClosePopup(_editPopup);
+        List<int> success = TransactionIO.EditTransaction(vars.idSelected);
+
+        if(success.Count == 0) 
+        {
+            ClosePopup(_editPopup);
+            ResetScriptableObject();
+            UpdateTransList();
+        }
+        else
+        {
+            Label error;
+            //create error message
+            //Amount < 0
+            if(success.Contains(1))
+            {
+                error = FilterMessageByName("EditAmountNegativeError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Category Empty
+            if(success.Contains(2))
+            {
+                error = FilterMessageByName("EditCategoryNullError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Vendor null
+            if(success.Contains(3))
+            {
+                error = FilterMessageByName("EditVendorNullError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Date null
+            if(success.Contains(4))
+            {
+                error = FilterMessageByName("EditDateNullError");
+                error.RemoveFromClassList("hidden");
+            }
+            //Date format
+            if(success.Contains(5))
+            {
+                error = FilterMessageByName("EditDateFormatError");
+                error.RemoveFromClassList("hidden");
+            }
+        }
     }
 
-    private void DeleteTransaction(int id)
+    private void DeleteTransaction()
     {
         Debug.Log("delete transaction event triggered");
-        TransactionIO.DeleteTransaction(id);
+        TransactionIO.DeleteTransaction(vars.idSelected);
+        ClosePopup(_deletePopup);
         UpdateTransList();
     }
 
@@ -236,7 +345,11 @@ public class UIManager : MonoBehaviour
         Button deleteButton = trans.Q<Button>("DeleteButton");
         Button editButton = trans.Q<Button>("EditButton");
 
-        deleteButton.clicked += () => DeleteTransaction(idField.value);
+        deleteButton.clicked += () =>
+        {
+            vars.idSelected = idField.value;
+            OpenPopup(_deletePopup);
+        };
         editButton.clicked += () =>
         {
             TransactionIO.SetTempVariablesForEditing(idField.value);
@@ -262,5 +375,27 @@ public class UIManager : MonoBehaviour
                 _helpPanels[j].AddToClassList("hidden");
             }
         }
+    }
+
+    private void HideMessages()
+    {
+        foreach(Label m in _messages)
+        {
+            m.AddToClassList("hidden");
+        }
+    }
+
+    private Label FilterMessageByName(string name)
+    {
+
+        foreach(Label l in _messages)
+        {
+            if(l.name == name)
+            {
+                return l;
+            }
+        }
+
+        return null;
     }
 }

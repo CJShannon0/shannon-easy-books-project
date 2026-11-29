@@ -36,7 +36,6 @@
 Label {
     color: var(--color-text);
     font-size: var(--size-medium);
-    text-align: center;
     white-space: normal;
 }
 
@@ -99,13 +98,6 @@ TextField .unity-base-text-field__input {
     width: 50%;
     flex-shrink: 0;
     flex-grow: 0;
-}
-
-TextField,
-IntegerField,
-FloatField,
-DropdownField Label {
-    text-align: center;
 }
 
 TextField:focus,
@@ -193,10 +185,6 @@ TabView {
     display: none;
 }
 
-.popup {
-    position: absolute;
-}
-
 .unity-base-dropdown__label {
     font-size: var(--size-small);
 }
@@ -206,6 +194,16 @@ TabView {
 }
 
 .popup {
+    flex-grow: 1;
+    position: absolute;
+    right: 25%;
+    left: 25%;
     top: 25%;
-    left: 30%;
+    bottom: auto;
+    flex-direction: row;
+}
+
+.message {
+    -unity-text-align: upper-center;
+    font-size: 36px;
 }

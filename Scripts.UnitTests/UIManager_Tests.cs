@@ -144,6 +144,37 @@ public class UIManager_Tests
         return Path.Combine(projectRoot, relativePath.Replace('/', Path.DirectorySeparatorChar));
     }
     #endregion
+    #region Filter Message Tests
+
+    [Fact]
+    public void FilterMessageByName_ReturnsMatchingLabelAndNullForUnknownName()
+    {
+        var uiManager = new UIManager();
+        var firstMessage = new Label("HomeAmountNegativeError");
+        var secondMessage = new Label("HomeCategoryNullError");
+        var messagesField = typeof(UIManager).GetField(
+            "_messages",
+            BindingFlags.Instance | BindingFlags.NonPublic);
+
+        Assert.NotNull(messagesField);
+        messagesField.SetValue(uiManager, new List<Label> { firstMessage, secondMessage });
+
+        var filterMessageByName = typeof(UIManager).GetMethod(
+            "FilterMessageByName",
+            BindingFlags.Instance | BindingFlags.NonPublic);
+
+        Assert.NotNull(filterMessageByName);
+        var result = Assert.IsType<Label>(filterMessageByName.Invoke(
+            uiManager,
+            new object[] { "HomeCategoryNullError" }));
+        Assert.Same(secondMessage, result);
+
+        Assert.Null(filterMessageByName.Invoke(
+            uiManager,
+            new object[] { "UnknownError" }));
+    }
+
+    #endregion
     #region Transaction IO Tests
 
     [Theory]
@@ -152,28 +183,32 @@ public class UIManager_Tests
     [InlineData("1/02/2024")]
     [InlineData("01/02/2024")]
     [InlineData("01022024")]
-    public void TestVarFormats_ReturnsTrueForSupportedDateFormats(string date)
+    public void TestVarFormats_ReturnsNoErrorsForSupportedDateFormats(string date)
     {
         var variables = CreateTransactionVariables(date: date);
 
-        Assert.True(CallTestVarFormats(variables));
+        Assert.Empty(CallTestVarFormats(variables));
     }
 
     [Theory]
-    [InlineData(-1, 0, "vendor", "01/02/2024")]
-    [InlineData(1, -1, "vendor", "01/02/2024")]
-    [InlineData(1, 0, null, "01/02/2024")]
-    [InlineData(1, 0, "vendor", null)]
-    [InlineData(1, 0, "vendor", "2024-01-02")]
-    public void TestVarFormats_ReturnsFalseForInvalidValues(
+    [InlineData(-1, 0, "vendor", "01/02/2024", 1)]
+    [InlineData(1, -1, "vendor", "01/02/2024", 2)]
+    [InlineData(1, 0, null, "01/02/2024", 3)]
+    [InlineData(1, 0, "vendor", null, 4)]
+    [InlineData(1, 0, "vendor", "2024-01-02", 5)]
+    public void TestVarFormats_ReturnsSpecificErrorCode(
         float amount,
         int category,
         string? vendor,
-        string? date)
+        string? date,
+        int expectedError)
     {
         var variables = CreateTransactionVariables(amount, category, vendor, date);
 
-        Assert.False(CallTestVarFormats(variables));
+        var errors = CallTestVarFormats(variables);
+
+        Assert.Single(errors);
+        Assert.Equal(expectedError, errors[0]);
     }
 
     private static UIVariables CreateTransactionVariables(
@@ -191,7 +226,7 @@ public class UIManager_Tests
         };
     }
 
-    private static bool CallTestVarFormats(UIVariables variables)
+    private static List<int> CallTestVarFormats(UIVariables variables)
     {
         var variablesField = typeof(TransactionIO).GetField(
             "vars",

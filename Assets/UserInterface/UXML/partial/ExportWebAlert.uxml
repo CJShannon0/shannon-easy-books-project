@@ -1,0 +1,10 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UserInterface/CSS/style.uss?fileID=7433441132597879392&amp;guid=7f29b78d9de3572409fe914fc6b8af43&amp;type=3#style"/>
+    <ui:VisualElement name="ExportWebPopup" class="Canvas hidden">
+        <ui:Label text="Due to limitations with the web version&#10;of this program, we can&apos;t export a &#10;file onto your computer.&#10;&#10;We apologize for the inconvenience.&#10;" style="-unity-text-align: upper-center;"/>
+        <ui:VisualElement class="Horizontal" style="flex-grow: 1; justify-content: center;">
+            <ui:VisualElement style="flex-grow: 1; max-width: 5%;"/>
+            <ui:Button text="Ok" name="CloseExportPopupButton"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
