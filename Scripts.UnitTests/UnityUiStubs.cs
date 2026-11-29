@@ -4,6 +4,11 @@ namespace Unity.VisualScripting
 
 namespace UnityEngine
 {
+    public enum RuntimePlatform
+    {
+        WebGLPlayer
+    }
+
     [AttributeUsage(AttributeTargets.Class)]
     public sealed class CreateAssetMenuAttribute : Attribute
     {
@@ -27,6 +32,7 @@ namespace UnityEngine
 
     public static class Application
     {
+        public static RuntimePlatform platform { get; set; } = RuntimePlatform.WebGLPlayer;
         public static string persistentDataPath => Path.GetTempPath();
     }
 
