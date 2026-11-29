@@ -1,0 +1,11 @@
+<ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <Style src="project://database/Assets/UserInterface/CSS/style.uss?fileID=7433441132597879392&amp;guid=7f29b78d9de3572409fe914fc6b8af43&amp;type=3#style"/>
+    <ui:VisualElement name="DeleteTransactionPopup" class="Canvas hidden">
+        <ui:Label text="Are you sure you want&#10;to delete this transaction?" class="LargeText" style="-unity-text-align: upper-center;"/>
+        <ui:VisualElement class="Horizontal" style="flex-grow: 1; justify-content: center;">
+            <ui:Button text="Confirm" name="ConfirmDeleteButton"/>
+            <ui:VisualElement style="flex-grow: 1; max-width: 5%;"/>
+            <ui:Button text="Cancel" name="CancelDeleteButton"/>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

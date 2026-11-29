@@ -185,10 +185,6 @@ TabView {
     display: none;
 }
 
-.popup {
-    position: absolute;
-}
-
 .unity-base-dropdown__label {
     font-size: var(--size-small);
 }
@@ -198,8 +194,13 @@ TabView {
 }
 
 .popup {
+    flex-grow: 1;
+    position: absolute;
+    right: 25%;
+    left: 25%;
     top: 25%;
-    left: 30%;
+    bottom: auto;
+    flex-direction: row;
 }
 
 .message {

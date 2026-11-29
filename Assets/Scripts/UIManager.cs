@@ -22,12 +22,19 @@ public class UIManager : MonoBehaviour
     private Button _editTransButton;
     private Button _closeEditTransPopupButton;
 
+    private VisualElement _deletePopup;
+    private Button _confirmDeleteButton;
+    private Button _closeDeletePopupButton;
+
     private Button _year_L;
     private Button _year_R;
     private IntegerField _yearField;
     private Tab _summaryTab;
     private ListView _summaryList;
     private Button _exportButton;
+
+    private VisualElement _exportWebPopup;
+    private Button _closeWebPopupButton;
 
     private DropdownField _helpDropdown;
     private List<VisualElement> _helpPanels;
@@ -67,12 +74,19 @@ public class UIManager : MonoBehaviour
         _editTransButton = _root.Q<Button>("EditTransactionButton");
         _closeEditTransPopupButton = _root.Q<Button>("CloseEditTransactionPopupButton");
 
+        _deletePopup = _root.Q<VisualElement>("DeleteTransactionPopup");
+        _confirmDeleteButton = _root.Q<Button>("ConfirmDeleteButton");
+        _closeDeletePopupButton = _root.Q<Button>("CancelDeleteButton");
+
         _year_L = _root.Q<Button>("YearButton_L");
         _year_R = _root.Q<Button>("YearButton_R");
         _yearField = _root.Q<IntegerField>("YearIntField");
         _summaryTab = _root.Q<Tab>("SummaryScreen");
         _summaryList = _root.Q<ListView>("SummaryListView");
         _exportButton = _root.Q<Button>("ExportButton");
+
+        _exportWebPopup = _root.Q<VisualElement>("ExportWebPopup");
+        _closeWebPopupButton = _root.Q<Button>("CloseExportPopupButton");
 
         _helpDropdown = _root.Q<DropdownField>("HelpDropdown");
         _helpPanels = _root.Query<VisualElement>("HelpPanel").ToList();
@@ -82,6 +96,8 @@ public class UIManager : MonoBehaviour
         _businessDropdown = _root.Q<DropdownField>("BusinessDropdown");
 
         _addTransButtons = _root.Query<Button>("AddTransactionButton").ToList();
+
+        _messages = _root.Query<Label>(null, className:"message").ToList();
 
         //Edit transaction buttons need to be set after the list is constructed
     }
@@ -101,8 +117,12 @@ public class UIManager : MonoBehaviour
         _closeEditTransPopupButton.clicked += () => ClosePopup(_editPopup);
         _closeEditTransPopupButton.clicked += () => ResetScriptableObject();
 
+        _confirmDeleteButton.clicked += () => DeleteTransaction();
+        _closeDeletePopupButton.clicked += () => ClosePopup(_deletePopup);
+
         _summaryTab.selected += (Tab tab) => UpdateSummary();
         _exportButton.clicked += () => ExportSummary();
+        _closeWebPopupButton.clicked += () => ClosePopup(_exportWebPopup);
 
         _helpDropdown.RegisterValueChangedCallback(evt => FilterHelpScreen(_helpDropdown.index));
 
@@ -114,9 +134,7 @@ public class UIManager : MonoBehaviour
             b.clicked += () => AddTransaction();
         }
 
-        _messages = _root.Query<Label>(null, className:"message").ToList();
-
-        //Edit transaction buttons need to be registered need to be set after the list is contructed
+        //Edit and delete transaction buttons need to be registered need to be set after the list is contructed
     }
 
     private void ResetScriptableObject()
@@ -159,7 +177,15 @@ public class UIManager : MonoBehaviour
     private void ExportSummary()
     {
         Debug.Log("export summary event triggered");
-        SummaryCalculator.ExportSummary();
+
+        if (Application.platform == RuntimePlatform.WebGLPlayer)
+        {
+            OpenPopup(_exportWebPopup);
+        }
+        else
+        {
+            SummaryCalculator.ExportSummary();   
+        }
     }
 
     //Used to populate dropdown menu
@@ -257,15 +283,6 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    private void CancelTransaction()
-    {
-        Debug.Log("cancel transaction event triggered");
-        HideMessages();
-        ResetScriptableObject();
-        ClosePopup(_transPopup); 
-        UpdateTransList();
-    }
-
     private void EditTransaction()
     {
         Debug.Log("edit transaction event triggered");
@@ -314,10 +331,11 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    private void DeleteTransaction(int id)
+    private void DeleteTransaction()
     {
         Debug.Log("delete transaction event triggered");
-        TransactionIO.DeleteTransaction(id);
+        TransactionIO.DeleteTransaction(vars.idSelected);
+        ClosePopup(_deletePopup);
         UpdateTransList();
     }
 
@@ -327,7 +345,11 @@ public class UIManager : MonoBehaviour
         Button deleteButton = trans.Q<Button>("DeleteButton");
         Button editButton = trans.Q<Button>("EditButton");
 
-        deleteButton.clicked += () => DeleteTransaction(idField.value);
+        deleteButton.clicked += () =>
+        {
+            vars.idSelected = idField.value;
+            OpenPopup(_deletePopup);
+        };
         editButton.clicked += () =>
         {
             TransactionIO.SetTempVariablesForEditing(idField.value);

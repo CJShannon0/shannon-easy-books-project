@@ -1,4 +1,5 @@
 <ui:UXML xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd" editor-extension-mode="False">
+    <ui:Template name="ExportWebAlert" src="project://database/Assets/UserInterface/UXML/partial/ExportWebAlert.uxml?fileID=9197481963319205126&amp;guid=34a4c1690dd35cb458bc4079d7429652&amp;type=3#ExportWebAlert"/>
     <Style src="project://database/Assets/UserInterface/CSS/style.uss?fileID=7433441132597879392&amp;guid=7f29b78d9de3572409fe914fc6b8af43&amp;type=3#style"/>
     <ui:VisualElement name="" style="flex-grow: 1;">
         <ui:VisualElement class="Horizontal" style="flex-grow: 1; justify-content: flex-start; flex-shrink: 0;">
@@ -21,4 +22,5 @@
         <ui:ListView name="SummaryListView" virtualization-method="DynamicHeight"/>
         <ui:Button text="Export" name="ExportButton" style="align-self: flex-end;"/>
     </ui:VisualElement>
+    <ui:Instance template="ExportWebAlert" class="popup"/>
 </ui:UXML>
