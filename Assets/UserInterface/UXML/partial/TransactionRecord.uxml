@@ -9,8 +9,11 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:Label text="Vendor -------" name="VendorText"/>
-        <ui:VisualElement name="" class="Horizontal" style="flex-grow: 1;">
-            <ui:Label text="Category: " name="CategoryText"/>
+        <ui:VisualElement name="" class="Horizontal" style="flex-grow: 1; justify-content: space-between;">
+            <ui:VisualElement class="Horizontal" style="flex-grow: 1; justify-content: flex-start;">
+                <ui:Label text="Category: " name="" style="-unity-font-style: bold;"/>
+                <ui:Label text="Sales" name="CategoryText"/>
+            </ui:VisualElement>
             <ui:FloatField label="" value="0" placeholder-text="0.00" name="AmountField" readonly="true"/>
         </ui:VisualElement>
         <ui:Foldout text="Notes" value="false">
