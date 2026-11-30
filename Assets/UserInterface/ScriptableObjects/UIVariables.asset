@@ -12,16 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 50f0cb2dfdf614447b3efe9a736bbfa5, type: 3}
   m_Name: UIVariables
   m_EditorClassIdentifier: Assembly-CSharp::UIVariables
-  businessesList:
-  - None
-  - test1
-  - test2
-  businessSelected: test1
-  businessIndex: 1
-  yearSelected: 2026
-  idSelected: 2
+  businessesList: []
+  businessSelected: 
+  businessIndex: -1
+  yearSelected: 0
+  idSelected: 0
   vendor: 
   date: 
   amount: 0
   category: 0
-  notes: 
+  notes: ' '

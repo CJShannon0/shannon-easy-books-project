@@ -66,6 +66,17 @@ public static class SummaryCalculator
         {
             writer.WriteLine(Categories.categories[i].PadRight(categoryWidth + 2) + amountTexts[i].PadLeft(amountWidth));
         }
+
+        float totalIncome = totals[0] + totals[1];
+        float totalExpenses = 0;
+        for(int i = 2; i < totals.Length; i++)
+        {
+            totalExpenses += totals[i];
+        }
+        writer.WriteLine();
+        writer.WriteLine("Total Income: ".PadRight(categoryWidth + 2) + totalIncome.ToString().PadLeft(amountWidth));
+        writer.WriteLine("Total Expenses: ".PadRight(categoryWidth + 2) + totalExpenses.ToString().PadLeft(amountWidth));
+
         writer.Close();
 
 #if UNITY_STANDALONE || UNITY_EDITOR
