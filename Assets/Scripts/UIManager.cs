@@ -243,7 +243,7 @@ public class UIManager : MonoBehaviour
         {
             vars.businessesList.Add(newBusiness);
             _addBusinessField.value = null;
-            vars.businessIndex++;
+            vars.businessIndex = vars.businessesList.Count - 1;
             UpdateBusinessList();
         }
         else if(newBusiness == null) return;

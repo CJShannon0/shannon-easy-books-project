@@ -199,8 +199,8 @@ TabView {
 .popup {
     flex-grow: 1;
     position: absolute;
-    right: 25%;
-    left: 25%;
+    right: 15%;
+    left: 15%;
     top: 25%;
     bottom: auto;
     flex-direction: row;
